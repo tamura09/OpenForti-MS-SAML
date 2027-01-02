@@ -9,9 +9,15 @@ const { setTimeout } = require("timers/promises");
   const VPN_GW = process.env.VPN_GW;
   const VPN_PORT = process.env.VPN_PORT;
 
+  // Chrome does not need the credentials, so keep them out of its environment.
+  const browserEnv = { ...process.env };
+  delete browserEnv.SVPN_USER;
+  delete browserEnv.SVPN_PASS;
+  delete browserEnv.TOTP_SECRET;
+
   const browser = await puppeteer.launch({
     headless: true,
-    args: ["--no-sandbox", "--disable-setuid-sandbox"]
+    env: browserEnv
   });
   const page = await browser.newPage();
 

@@ -25,5 +25,7 @@ while true; do
   else
     logger -t OpenFortiVPN "Failed to get cookie."
     echo "[$(date)] Failed to get cookie."
+    # Some failures (wrong settings, no usable Chrome sandbox) do not go away by retrying.
+    sleep 30
   fi
 done
